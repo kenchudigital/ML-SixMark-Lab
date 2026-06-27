@@ -1,0 +1,17 @@
+# ML-SixMark-Lab dependencies
+# Python 3.10 recommended
+
+# Data & scraping
+pandas>=2.2,<3
+numpy>=1.22.4,<2
+requests>=2.31
+beautifulsoup4>=4.12
+
+# Machine learning
+scikit-learn>=1.3
+tensorflow>=2.15
+
+# Visualization & notebooks
+matplotlib>=3.8
+seaborn>=0.13
+jupyter>=1.0

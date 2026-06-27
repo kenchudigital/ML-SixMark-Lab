@@ -1,11 +1,16 @@
 import datetime
+from pathlib import Path
+
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
-def update_data():
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = REPO_ROOT / "data/data.json"
 
-    df = pd.read_json('data/data.json')
+
+def update_data():
+    df = pd.read_json(DATA_PATH)
 
     current_year = datetime.datetime.now().year
 
@@ -25,7 +30,7 @@ def update_data():
 
     filtered_df = df[df['YEAR'] != current_year]
     df = pd.concat([filtered_df, new_df], ignore_index=True)
-    df.to_json('data/data.json')
+    df.to_json(DATA_PATH)
 
 if __name__ == "__main__":
     update_data()
